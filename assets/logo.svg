@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Rabbit Hole logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171e2e"/>
+      <stop offset="1" stop-color="#0c0f16"/>
+    </linearGradient>
+    <radialGradient id="hole" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="0.7" stop-color="#0c1322"/>
+      <stop offset="1" stop-color="#1b2640"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <ellipse cx="64" cy="66" rx="38" ry="34" fill="url(#hole)" stroke="#2c3a5c" stroke-width="2"/>
+
+  <!-- The spiral draws itself, over and over -->
+  <path pathLength="1" d="M64 46 C78 46 80 66 68 72 C56 78 50 62 58 56 C66 50 74 60 70 66 C65 74 52 72 52 62 C52 52 62 46 72 50" fill="none" stroke="#7aa2ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;0.45;0.8;1" dur="4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Three tabs along the way: green (on-topic) to red (drifting) -->
+  <circle cx="40" cy="40" r="6" fill="#3fb950" filter="url(#glow)">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.8;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="90" cy="46" r="7" fill="#e3b341" filter="url(#glow)">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.35;0.8;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="64" cy="66" r="8" fill="#f85149" filter="url(#glow)">
+    <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;0.5;0.6;0.7;0.9;1" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="8;11;8" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

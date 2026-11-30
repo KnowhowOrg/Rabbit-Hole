@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Rabbit Hole: map your browsing, spot the drift">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0f16"/>
+      <stop offset="1" stop-color="#151c2c"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2ff">
+        <animate attributeName="offset" values="0;0.4;0" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="0.5" stop-color="#c4a7ff"/>
+      <stop offset="1" stop-color="#7aa2ff">
+        <animate attributeName="offset" values="1;0.6;1" dur="5s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <path id="trail" d="M560,130 C620,130 620,200 680,200 C740,200 740,160 800,160"/>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1f2838"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="260" rx="18" fill="url(#bg)"/>
+  <rect width="900" height="260" rx="18" fill="url(#dots)" opacity="0.6"/>
+
+  <!-- Title block -->
+  <text x="60" y="118" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" fill="url(#title)">
+    Rabbit Hole
+    <animate attributeName="opacity" values="0;1" dur="0.9s" fill="freeze"/>
+  </text>
+  <text x="62" y="158" font-family="Segoe UI, system-ui, sans-serif" font-size="20" fill="#8a94a8" opacity="0">
+    Map your browsing. Spot the drift.
+    <animate attributeName="opacity" values="0;1" begin="0.8s" dur="0.9s" fill="freeze"/>
+  </text>
+  <text x="62" y="196" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#5d6780" opacity="0">
+    Chrome extension · MIT licensed · no data leaves your machine
+    <animate attributeName="opacity" values="0;1" begin="1.3s" dur="0.9s" fill="freeze"/>
+  </text>
+
+  <!-- Branches grow in -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path pathLength="1" stroke="#3fb950" stroke-dasharray="1" stroke-dashoffset="1" d="M560,130 C620,130 620,60 680,60">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="0.5s" dur="0.8s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke="#e3b341" stroke-dasharray="1" stroke-dashoffset="1" d="M560,130 C620,130 620,200 680,200">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="0.8s" dur="0.8s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke="#e3b341" stroke-dasharray="1" stroke-dashoffset="1" d="M680,200 C740,200 740,160 800,160">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.2s" dur="0.8s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke="#f85149" stroke-dasharray="1" stroke-dashoffset="1" d="M680,200 C740,200 740,250 800,250">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.5s" dur="0.8s" fill="freeze"/>
+    </path>
+  </g>
+
+  <!-- Traveling "you are here" dot -->
+  <circle r="5" fill="#ffffff">
+    <animateMotion dur="4s" begin="2.5s" repeatCount="indefinite">
+      <mpath href="#trail"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Nodes: size = time spent, color = on-topic (green) to drifting (red) -->
+  <g>
+    <circle cx="560" cy="130" r="0" fill="#3fb950">
+      <animate attributeName="r" values="0;14" dur="0.5s" fill="freeze"/>
+    </circle>
+    <circle cx="680" cy="60" r="0" fill="#3fb950">
+      <animate attributeName="r" values="0;11" begin="1.0s" dur="0.5s" fill="freeze"/>
+    </circle>
+    <circle cx="680" cy="200" r="0" fill="#e3b341">
+      <animate attributeName="r" values="0;18" begin="1.3s" dur="0.5s" fill="freeze"/>
+    </circle>
+    <circle cx="800" cy="160" r="0" fill="#e3b341">
+      <animate attributeName="r" values="0;10" begin="1.7s" dur="0.5s" fill="freeze"/>
+    </circle>
+    <circle cx="800" cy="250" r="0" fill="#f85149">
+      <animate attributeName="r" values="0;12" begin="2.0s" dur="0.5s" fill="freeze"/>
+    </circle>
+  </g>
+
+  <!-- Pulsing ring on the active tab -->
+  <circle cx="800" cy="160" r="10" fill="none" stroke="#e3b341" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="10;30" begin="2.2s" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0" begin="2.2s" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>

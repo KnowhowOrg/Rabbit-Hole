@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Rabbit Hole",
+  "version": "0.3.0",
+  "description": "Maps how your browsing branches and gently checks in when you drift off-topic.",
+  "permissions": ["tabs", "webNavigation", "storage", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Rabbit Hole",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
